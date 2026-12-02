@@ -1,0 +1,80 @@
+{
+  "use_cases": {
+    "operations": "Operate at the agreed standard",
+    "resilience": "Keep critical services recoverable"
+  },
+  "modules": [
+    {
+      "id": "managed_inventory",
+      "name": "System inventory regularly refreshed",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "public_cloud",
+        "edge"
+      ],
+      "requires_any": [
+        "os_release"
+      ],
+      "use_case": "operations",
+      "csf": [
+        "identify"
+      ]
+    },
+    {
+      "id": "content_promotion",
+      "name": "Approved content promoted through pilot and production",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "public_cloud",
+        "edge"
+      ],
+      "requires_any": [
+        "content_channel"
+      ],
+      "use_case": "operations",
+      "csf": [
+        "protect"
+      ]
+    },
+    {
+      "id": "patch_schedule",
+      "name": "Patch group tested against its maintenance window",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "public_cloud",
+        "edge"
+      ],
+      "requires_any": [
+        "patch_group"
+      ],
+      "use_case": "operations",
+      "csf": [
+        "protect"
+      ]
+    },
+    {
+      "id": "failed_job_followup",
+      "name": "Failed patch jobs reviewed and retried with evidence",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "public_cloud",
+        "edge"
+      ],
+      "requires_any": [
+        "patch_group"
+      ],
+      "use_case": "resilience",
+      "csf": [
+        "respond"
+      ]
+    }
+  ]
+}

@@ -8,8 +8,8 @@ and stages; this module puts the lines side by side and answers three questions:
 - where one line puts another at risk (the platform is adopted but not recoverable);
 - which line to open next, why it follows from what the customer already runs, and how to start the conversation.
 
-Everything here is computed from the customer's files and the profiles shipped with the engine. The links
-between lines are generic statements about infrastructure, true of any vendor; no product is named.
+Everything here is computed from the customer's files and the profiles shipped with the engine.
+Technical dependencies and opportunities to discuss another product line are modeled independently.
 """
 
 from __future__ import annotations
@@ -32,9 +32,17 @@ FAMILIES: dict[str, list[str]] = {
     # The order is also the map's: the first line sits in the middle, the others go round it so that linked lines are near.
     "infrastructure": ["hci", "dbaas", "dr-backup", "hybrid-cloud", "object-storage", "file-storage", "euc", "kubernetes-platform", "private-ai", "microsegmentation", "platform-migration", "cloud-operations", "edge-sites", "service-provider-cloud"],
     "security": ["cnapp", "identity", "saas", "siem", "endpoint", "ai"],
+    "SUSE": [
+        "suse-rancher", "suse-linux", "suse-multi-linux-manager", "suse-virtualization",
+        "suse-storage", "suse-edge", "suse-ai", "suse-premium-support",
+    ],
 }
 
 LABELS: dict[str, str] = {
+    "suse-linux": "SUSE Linux Enterprise Server", "suse-multi-linux-manager": "SUSE Multi-Linux Manager",
+    "suse-rancher": "SUSE Rancher Prime", "suse-virtualization": "SUSE Virtualization",
+    "suse-storage": "SUSE Storage", "suse-edge": "SUSE Edge", "suse-ai": "SUSE AI Factory",
+    "suse-premium-support": "SUSE Premium Support",
     "hci": "Platform (hyperconverged)", "dbaas": "Databases as a service", "file-storage": "File storage",
     "object-storage": "Object storage", "kubernetes-platform": "Kubernetes platform", "dr-backup": "Disaster recovery and backup",
     "cnapp": "Cloud security", "identity": "Identity security", "saas": "SaaS security", "siem": "Security monitoring",
@@ -89,6 +97,21 @@ LINKS: list[tuple[str, str, str]] = [
     ("cnapp", "ai", "AI workloads are appearing in the same cloud accounts"),
 ]
 
+# Reasons to start a conversation. These do not imply a technical dependency, entitlement, or product fit.
+OPPORTUNITY_LINKS: list[tuple[str, str, str]] = [
+    ("suse-linux", "suse-multi-linux-manager", "ask whether a mixed Linux fleet would benefit from one audited patch process"),
+    ("suse-linux", "suse-premium-support", "ask which production Linux services need planned change support or a named escalation route"),
+    ("suse-linux", "suse-ai", "ask whether a private AI workload has an existing Linux environment and an agreed data boundary"),
+    ("suse-rancher", "suse-virtualization", "ask whether VM workloads need a supported migration path alongside containers"),
+    ("suse-rancher", "suse-storage", "ask which stateful workloads need persistent volume recovery tested"),
+    ("suse-rancher", "suse-edge", "ask which sites need local operation and central lifecycle management"),
+    ("suse-rancher", "suse-ai", "ask whether expected private AI workloads can be piloted on the existing Kubernetes estate"),
+    ("suse-rancher", "suse-premium-support", "review which critical clusters need a named escalation route or service review"),
+    ("suse-virtualization", "suse-storage", "review whether the VM estate has unmet storage and recovery objectives"),
+    ("suse-edge", "suse-rancher", "ask where central management of Kubernetes at remote sites would reduce operating effort"),
+    ("suse-premium-support", "suse-multi-linux-manager", "ask whether recurring patch cases justify assessing fleet-wide patch management"),
+]
+
 STAGES = {"L1": "connected", "L2": "seen", "L3": "switched on", "L4": "decided"}
 
 WEAK = 0.6      # below this, a line is not yet doing what was sold
@@ -136,7 +159,7 @@ def _whitespace(lines: list[dict[str, Any]]) -> tuple[str, list[dict[str, Any]]]
         if profile in have:
             continue
         reasons = [{"from": src, "from_label": by_profile[src]["label"], "why": why, "strength": by_profile[src]["yield"]}
-                   for src, dst, why in LINKS if dst == profile and src in by_profile]
+                   for src, dst, why in (*LINKS, *OPPORTUNITY_LINKS) if dst == profile and src in by_profile]
         try:
             cat = Catalogue.load(profile=profile)
         except ValueError:
@@ -207,6 +230,8 @@ def analyze_estate_dir(root: str | Path) -> dict[str, Any]:
         [{"profile": ln["profile"], "label": ln["label"], "present": True} for ln in lines if ln["profile"] not in FAMILIES[family]]
     result["links"] = [{"from": a, "to": b, "why": why, "state": "risk" if (a, b) in risky else "ok" if b in have else "grow"}
                        for a, b, why in LINKS if a in have and (b in FAMILIES[family] or b in have)]
+    result["links"].extend({"from": a, "to": b, "why": why, "state": "grow"}
+                           for a, b, why in OPPORTUNITY_LINKS if a in have and b in FAMILIES[family] and b not in have)
     result["plan_markdown"] = render_plan_markdown(result)
     return result
 
@@ -288,6 +313,7 @@ def read_alternatives(path: Path = ALTERNATIVES_FILE) -> dict[str, list[dict[str
 
 
 ANSWERS_FILE = Path(__file__).resolve().parent / "data" / "answers.json"
+SUSE_ANSWERS_FILE = ANSWERS_FILE.with_name("suse_answers.json")
 ANSWER_LIMITS = {"topic": 80, "answer": 300, "check": 220}
 
 
@@ -339,6 +365,7 @@ def workshop_catalog() -> dict[str, Any]:
                           "proof": [{"text": c["text"], "how": c.get("how", "")} for c in cat.pov_criteria], "readiness": list(cat.pov_readiness), "story": cat.story}
     families = {name: [p for p in members if p in lines] for name, members in FAMILIES.items()}
     alternatives = {k: v for k, v in read_alternatives().items() if families.get(k) or k in lines}
-    answers = {k: v for k, v in read_answers().items() if k == "any" or k in lines}
-    return {"families": families, "links": [list(x) for x in LINKS if x[0] in lines and x[1] in lines], "lines": lines, "alternatives": alternatives, "answers": answers}
+    answer_kit = {**read_answers(), **read_answers(SUSE_ANSWERS_FILE)}
+    answers = {k: v for k, v in answer_kit.items() if k == "any" or k in lines}
+    return {"families": families, "links": [list(x) for x in (*LINKS, *OPPORTUNITY_LINKS) if x[0] in lines and x[1] in lines], "lines": lines, "alternatives": alternatives, "answers": answers}
 

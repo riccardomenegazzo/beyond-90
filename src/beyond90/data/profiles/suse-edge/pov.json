@@ -1,0 +1,18 @@
+{
+  "criteria": [
+    {
+      "text": "A representative site supports its agreed local workload during a planned WAN interruption",
+      "how": "Run the workload checks during isolation, then verify management and data convergence on reconnect."
+    },
+    {
+      "text": "An update reaches the pilot ring and stops at the documented gate when validation fails",
+      "how": "Record site health, software versions and the operator's recovery decision."
+    }
+  ],
+  "readiness": [
+    "Representative edge hardware and site workload",
+    "Approved isolation window and recovery plan",
+    "Site cohorts and rollout approval criteria",
+    "Local service owner and expected behavior during reconnection"
+  ]
+}

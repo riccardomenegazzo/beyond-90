@@ -1,0 +1,74 @@
+{
+  "questions": [
+    {
+      "stage": "value",
+      "role": "executive",
+      "q": "Which stateful workloads would lose the most data during a storage outage?",
+      "why": "Application impact defines the replica and backup policy that is worth testing.",
+      "need": "Recovery point and time objectives are known per critical workload",
+      "how": "Collect RPO and RTO with owners before selecting a volume to test",
+      "core": true
+    },
+    {
+      "stage": "L1",
+      "role": "architect",
+      "q": "Which Kubernetes clusters and StorageClasses back the stateful applications?",
+      "why": "The storage manager cannot count volumes on classes it does not operate.",
+      "need": "All intended storage clusters are known with clear ownership",
+      "how": "Reconcile workload and PVC inventory with storage cluster lists",
+      "core": true,
+      "ahead": true
+    },
+    {
+      "stage": "L2",
+      "role": "operations",
+      "q": "Which volumes, disks and nodes share a failure domain?",
+      "why": "Replica count by itself does not establish placement independence.",
+      "need": "The team can trace volume replicas to the intended nodes and disks",
+      "how": "Compare replica placement with topology and maintenance constraints",
+      "ahead": true
+    },
+    {
+      "stage": "L2",
+      "role": "application",
+      "q": "Which applications need consistent snapshots or a specific restore order?",
+      "why": "A recovered volume is only useful if the application can read consistent data.",
+      "need": "Critical applications have an agreed backup and startup sequence",
+      "how": "Document application checkpoints and validation queries",
+      "ahead": true
+    },
+    {
+      "stage": "L3",
+      "role": "operations",
+      "q": "Which Longhorn volumes have backups on an independent target that you can read?",
+      "why": "A local snapshot does not test recovery when its cluster is unavailable.",
+      "need": "Backup target and recoverable volumes are verified",
+      "how": "Check target connectivity and restore a test volume from a selected backup",
+      "core": true
+    },
+    {
+      "stage": "L3",
+      "role": "operations",
+      "q": "How will replica rebuild affect latency and capacity during a node incident?",
+      "why": "A rebuild competes for the same resources as serving applications.",
+      "need": "Replica recovery has a measured impact on a representative workload",
+      "how": "Run a measured test on an approved non-production cluster"
+    },
+    {
+      "stage": "L3",
+      "role": "security",
+      "q": "Who can access or delete backups, and where must they be stored?",
+      "why": "Backup immutability and residency depend on the target and its access policy.",
+      "need": "Backup recovery and access are within the approved design",
+      "how": "Review permissions, retention and region with the storage owner"
+    },
+    {
+      "stage": "L4",
+      "role": "operations",
+      "q": "Who owns degraded replicas, missed backups or restore failures?",
+      "why": "Backup and replica alerts only help when an operator acts on them.",
+      "need": "Storage exceptions have an owner and a verified follow-up",
+      "how": "Review open exceptions against the next restore exercise"
+    }
+  ]
+}

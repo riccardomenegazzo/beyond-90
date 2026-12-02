@@ -1,0 +1,80 @@
+{
+  "use_cases": {
+    "operations": "Operate at the agreed standard",
+    "resilience": "Keep critical services recoverable"
+  },
+  "modules": [
+    {
+      "id": "update_access",
+      "name": "Supported update repositories verified",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "public_cloud",
+        "edge"
+      ],
+      "requires_any": [
+        "repository"
+      ],
+      "use_case": "operations",
+      "csf": [
+        "protect"
+      ]
+    },
+    {
+      "id": "staged_patching",
+      "name": "Patches validated in a pilot ring",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "public_cloud",
+        "edge"
+      ],
+      "requires_any": [
+        "os_release"
+      ],
+      "use_case": "operations",
+      "csf": [
+        "protect"
+      ]
+    },
+    {
+      "id": "lifecycle_plan",
+      "name": "Release and service pack lifecycle reviewed",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "public_cloud",
+        "edge"
+      ],
+      "requires_any": [
+        "os_release"
+      ],
+      "use_case": "operations",
+      "csf": [
+        "identify"
+      ]
+    },
+    {
+      "id": "host_recovery",
+      "name": "Host recovery tested for the workload",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "public_cloud",
+        "edge"
+      ],
+      "requires_any": [
+        "service"
+      ],
+      "use_case": "resilience",
+      "csf": [
+        "recover"
+      ]
+    }
+  ]
+}

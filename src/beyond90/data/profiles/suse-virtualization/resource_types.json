@@ -1,0 +1,27 @@
+{
+  "version": "2026.12",
+  "description": "SUSE Virtualization: Harvester-based cloud-native virtualization and evidence-based VM migration.",
+  "terms": {
+    "estate": "SUSE Virtualization",
+    "unit": "virtualization cluster",
+    "units": "virtualization clusters",
+    "menu": "Virtualization clusters"
+  },
+  "types": {
+    "host": "Physical hosts and hardware constraints",
+    "vm": "Virtual machines and guest dependencies",
+    "vm_network": "Guest networks and segmentation"
+  },
+  "expected": {
+    "datacenter": [
+      "host",
+      "vm",
+      "vm_network"
+    ],
+    "edge": [
+      "host",
+      "vm",
+      "vm_network"
+    ]
+  }
+}

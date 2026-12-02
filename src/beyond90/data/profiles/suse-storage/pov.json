@@ -1,0 +1,18 @@
+{
+  "criteria": [
+    {
+      "text": "A volume is restored from its backup target and its application verifies data integrity",
+      "how": "Record source backup age, elapsed restore time and the workload's checks after attaching the restored volume."
+    },
+    {
+      "text": "A test workload stays within its agreed latency and availability thresholds during replica recovery",
+      "how": "Measure application behavior alongside replica health, capacity and rebuild duration."
+    }
+  ],
+  "readiness": [
+    "A test workload with persistent data",
+    "Approved backup target and scoped credentials",
+    "Recovery objectives and data integrity checks",
+    "Representative replica placement and disk capacity recorded"
+  ]
+}

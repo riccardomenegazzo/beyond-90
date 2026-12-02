@@ -1,0 +1,32 @@
+{
+  "version": "2026.12",
+  "description": "SUSE Multi-Linux Manager: inventory, content lifecycle and staged patching across Linux distributions.",
+  "terms": {
+    "estate": "SUSE Multi-Linux Manager",
+    "unit": "managed system",
+    "units": "managed systems",
+    "menu": "Managed systems"
+  },
+  "types": {
+    "os_release": "Operating system and architecture",
+    "content_channel": "Content channel and assigned lifecycle environment",
+    "patch_group": "Patch group and scheduled window"
+  },
+  "expected": {
+    "datacenter": [
+      "os_release",
+      "content_channel",
+      "patch_group"
+    ],
+    "public_cloud": [
+      "os_release",
+      "content_channel",
+      "patch_group"
+    ],
+    "edge": [
+      "os_release",
+      "content_channel",
+      "patch_group"
+    ]
+  }
+}

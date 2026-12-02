@@ -437,3 +437,12 @@ test("price and quality, kept with the tender: a rival ahead is a next step, in 
   assert.equal(validRfp({ ...w.rfp, award: { ...w.rfp.award, formula: "secret" } }), false);
 });
 
+
+test("a named SUSE product takes precedence over generic tender categories", () => {
+  const lines = ["hci", "kubernetes-platform", "private-ai", "dr-backup", "suse-rancher", "suse-storage", "suse-ai", "suse-premium-support"];
+  assert.equal(suggestLine("Rancher Prime must manage Kubernetes and scale container workloads", lines), "suse-rancher");
+  assert.equal(suggestLine("Il ripristino dei volumi Longhorn deve rispettare RPO e RTO", lines), "suse-storage");
+  assert.equal(suggestLine("SUSE AI Factory must run LLM inference on premises with GPUs", lines), "suse-ai");
+  assert.equal(suggestLine("Indicare i tempi di risposta per SUSE Premium Support", lines), "suse-premium-support");
+  assert.equal(suggestLine("The Kubernetes platform must manage container workloads", lines), "kubernetes-platform");
+});

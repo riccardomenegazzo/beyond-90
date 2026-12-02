@@ -1,0 +1,18 @@
+{
+  "criteria": [
+    {
+      "text": "A private model endpoint meets agreed latency and error targets under representative load",
+      "how": "Record model and image versions, traffic pattern, GPU configuration and measured service levels."
+    },
+    {
+      "text": "An authorized role can access the approved data while a second role is denied",
+      "how": "Run both paths using controlled test data and record the location and access decisions."
+    }
+  ],
+  "readiness": [
+    "Approved pilot model and controlled test data",
+    "Compatible runtime and available compute",
+    "Agreed load profile, access rules and service objectives",
+    "Baseline serving results and an approved model rollback path"
+  ]
+}

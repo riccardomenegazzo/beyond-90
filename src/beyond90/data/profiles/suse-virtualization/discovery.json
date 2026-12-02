@@ -1,0 +1,74 @@
+{
+  "questions": [
+    {
+      "stage": "value",
+      "role": "executive",
+      "q": "What decision is driving the virtualization change, and which guest services set the migration window?",
+      "why": "A commercial deadline and a guest outage budget constrain different parts of the plan.",
+      "need": "Decision date, priority workloads and outage budgets are agreed",
+      "how": "Select a representative migration wave with the service owners",
+      "core": true
+    },
+    {
+      "stage": "L1",
+      "role": "architect",
+      "q": "Which clusters and source hypervisors are included in the decision?",
+      "why": "A proposal misses scope when it starts from the target inventory alone.",
+      "need": "Source and target clusters are reconciled against the estate inventory",
+      "how": "Capture source exports and planned target clusters",
+      "core": true,
+      "ahead": true
+    },
+    {
+      "stage": "L2",
+      "role": "operations",
+      "q": "Which nodes meet the hardware, storage and network needs of the target design?",
+      "why": "Guest performance depends on the actual physical design.",
+      "need": "Target hosts and workload constraints are mapped",
+      "how": "Collect capacities, hardware features and measured resource usage",
+      "ahead": true
+    },
+    {
+      "stage": "L2",
+      "role": "application",
+      "q": "Which VMs have guest dependencies, static IPs or special devices?",
+      "why": "A VM can boot but still fail its service checks after migration.",
+      "need": "Dependencies and special devices are known for each pilot VM",
+      "how": "Confirm dependencies with the application owner and capture traffic baselines",
+      "ahead": true
+    },
+    {
+      "stage": "L3",
+      "role": "operations",
+      "q": "Which VM can test the actual source-to-target migration path?",
+      "why": "Migration compatibility and cutover duration depend on the source, target and guest.",
+      "need": "A representative VM has a documented and measured migration path",
+      "how": "Run a pilot with the migration method supported for those versions",
+      "core": true
+    },
+    {
+      "stage": "L3",
+      "role": "security",
+      "q": "What proves that VM traffic keeps the expected isolation after migration?",
+      "why": "Guest network adjustments can break reachability or isolation.",
+      "need": "Allowed and denied paths are checked after cutover",
+      "how": "Verify traffic from the expected networks and segmented peers"
+    },
+    {
+      "stage": "L3",
+      "role": "operations",
+      "q": "How will you restore a VM if a target host or storage system fails?",
+      "why": "HA and restore are different recovery mechanisms.",
+      "need": "The pilot VM can be restored and verified against its objective",
+      "how": "Run a restore on separate test capacity and have the owner check it"
+    },
+    {
+      "stage": "L4",
+      "role": "finance",
+      "q": "Who decides whether a failed pilot blocks the next migration wave?",
+      "why": "An explicit decision gate protects both the timeline and the workload.",
+      "need": "Migration exceptions have an owner and an agreed decision date",
+      "how": "Create a gate with guest health, cutover and recovery criteria"
+    }
+  ]
+}

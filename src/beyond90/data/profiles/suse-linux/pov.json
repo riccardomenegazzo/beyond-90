@@ -1,0 +1,18 @@
+{
+  "criteria": [
+    {
+      "text": "An approved update is applied to a pilot SLES host and its application passes its health checks",
+      "how": "Record the repository, package versions, maintenance duration and application checks before and after the change."
+    },
+    {
+      "text": "The team identifies supported upgrade options for a host approaching its lifecycle deadline",
+      "how": "Use its recorded release, service pack and agreement to document the supported path and next decision."
+    }
+  ],
+  "readiness": [
+    "Independent host inventory and application owners",
+    "Pilot SLES host and approved repositories",
+    "Approved maintenance and recovery criteria",
+    "Verified lifecycle and subscription information for the pilot"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "use_cases": {
+    "operations": "Operate at the agreed standard",
+    "resilience": "Keep critical services recoverable"
+  },
+  "modules": [
+    {
+      "id": "fleet_management",
+      "name": "Central cluster access and management verified",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "public_cloud",
+        "edge"
+      ],
+      "requires_any": [
+        "control_plane"
+      ],
+      "use_case": "operations",
+      "csf": [
+        "identify"
+      ]
+    },
+    {
+      "id": "supported_upgrades",
+      "name": "Version compatibility and staged upgrades verified",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "public_cloud",
+        "edge"
+      ],
+      "requires_any": [
+        "node_pool"
+      ],
+      "use_case": "operations",
+      "csf": [
+        "protect"
+      ]
+    },
+    {
+      "id": "fleet_gitops",
+      "name": "Fleet GitOps applied and observed on target clusters",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "public_cloud",
+        "edge"
+      ],
+      "requires_any": [
+        "workload"
+      ],
+      "use_case": "operations",
+      "csf": [
+        "protect"
+      ]
+    },
+    {
+      "id": "management_recovery",
+      "name": "Management access and recovery path tested",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "public_cloud",
+        "edge"
+      ],
+      "requires_any": [
+        "control_plane"
+      ],
+      "use_case": "resilience",
+      "csf": [
+        "recover"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "criteria": [
+    {
+      "text": "A tabletop escalation identifies the right contacts, agreement terms and acceptable evidence for an in-scope service",
+      "how": "Use the customer agreement and named escalation route; verify one redacted evidence handoff with the service owner."
+    },
+    {
+      "text": "A service review converts a recurring issue into an owned preventive action",
+      "how": "Bring the case timeline and impact, then record owner, date and how the outcome will be verified."
+    }
+  ],
+  "readiness": [
+    "Applicable agreement and verified support information",
+    "Named contacts and approved diagnostic workflow",
+    "Service history and upcoming change calendar",
+    "Service Delivery Manager and review date confirmed"
+  ]
+}

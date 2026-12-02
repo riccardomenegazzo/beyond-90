@@ -1,0 +1,74 @@
+{
+  "questions": [
+    {
+      "stage": "value",
+      "role": "executive",
+      "q": "How much work goes into proving patch compliance across your Linux distributions each month?",
+      "why": "Manual collection makes the real effort and blind spots hard to see.",
+      "need": "Patch reporting effort and gaps are measured for each distribution",
+      "how": "Record the effort and outcomes from the most recent patch cycle",
+      "core": true
+    },
+    {
+      "stage": "L1",
+      "role": "operations",
+      "q": "How many Linux systems are in scope across each distribution and location?",
+      "why": "Unregistered systems will be missing from the management inventory.",
+      "need": "The fleet is reconciled against a source independent of the manager",
+      "how": "Compare the CMDB, cloud exports and manager client inventory",
+      "core": true,
+      "ahead": true
+    },
+    {
+      "stage": "L2",
+      "role": "operations",
+      "q": "Which distribution, release, architecture and channel does each group need?",
+      "why": "Planning begins with combinations the installed Manager release supports.",
+      "need": "Each client group has a verified compatibility and channel mapping",
+      "how": "Review the client support matrix and channel assignments for each cohort",
+      "ahead": true
+    },
+    {
+      "stage": "L2",
+      "role": "architect",
+      "q": "Which sites reach the Manager directly, through a proxy, or with restricted connectivity?",
+      "why": "Network topology affects onboarding and content availability.",
+      "need": "Each site has a tested management and content path",
+      "how": "Trace the paths and test them from a representative client",
+      "ahead": true
+    },
+    {
+      "stage": "L3",
+      "role": "operations",
+      "q": "Can you promote the same approved content from test to production?",
+      "why": "Different content between rings can invalidate the pilot result.",
+      "need": "An approved content version is traceable across lifecycle environments",
+      "how": "Assign a pilot system to a lifecycle environment and record a content promotion",
+      "core": true
+    },
+    {
+      "stage": "L3",
+      "role": "security",
+      "q": "What evidence shows which approved updates actually reached each host?",
+      "why": "A successful schedule is weaker evidence than observed package state.",
+      "need": "Reports join job results with current host state",
+      "how": "Compare completed actions with package state and list exceptions"
+    },
+    {
+      "stage": "L3",
+      "role": "operations",
+      "q": "How do you schedule patching around applications with different maintenance windows?",
+      "why": "A single schedule can violate application or availability constraints.",
+      "need": "Each patch group has an approved maintenance window",
+      "how": "Start with one group per service window and validate the run sequence"
+    },
+    {
+      "stage": "L4",
+      "role": "operations",
+      "q": "Who investigates failed jobs and verifies a repeat attempt?",
+      "why": "A retry can conceal a recurring repository or connectivity problem.",
+      "need": "Failed jobs have an owner, a reason and a verified outcome",
+      "how": "Capture failed actions and track the fix against the next run"
+    }
+  ]
+}

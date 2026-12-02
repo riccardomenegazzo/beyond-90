@@ -1,0 +1,74 @@
+{
+  "questions": [
+    {
+      "stage": "value",
+      "role": "executive",
+      "q": "Which AI workload requires private infrastructure, and what result would justify deploying it there?",
+      "why": "Residency or cost constraints only matter alongside an application outcome and a baseline.",
+      "need": "One workload has a measurable goal and a documented placement constraint",
+      "how": "Agree workload, baseline, data boundary and sponsor before sizing",
+      "core": true
+    },
+    {
+      "stage": "L1",
+      "role": "architect",
+      "q": "Which AI environments are in scope, including experiments outside the managed platform?",
+      "why": "Untracked environments make cost, governance and capacity hard to measure.",
+      "need": "Experiment and production environments are reconciled",
+      "how": "Compare platform records with compute allocations and application owners",
+      "core": true,
+      "ahead": true
+    },
+    {
+      "stage": "L2",
+      "role": "data",
+      "q": "What data will the application read and where may it be stored or processed?",
+      "why": "Private deployment alone does not establish access control or data residency.",
+      "need": "Each dataset has an owner, approved usage and location constraints",
+      "how": "Map data flows and have data owners approve access and placement",
+      "ahead": true
+    },
+    {
+      "stage": "L2",
+      "role": "operations",
+      "q": "What hardware, runtime and model formats are needed for the pilot?",
+      "why": "Model behavior depends on GPU memory, runtime compatibility and traffic characteristics.",
+      "need": "The pilot configuration and measurable hardware requirements are recorded",
+      "how": "Inventory current capacity and run a representative workload benchmark",
+      "ahead": true
+    },
+    {
+      "stage": "L3",
+      "role": "security",
+      "q": "What prevents an unauthorized role from reaching a model endpoint or its data?",
+      "why": "A model service is another point of access to customer data.",
+      "need": "Allowed and denied roles are tested against the application and data services",
+      "how": "Run role-based access checks with controlled test data",
+      "core": true
+    },
+    {
+      "stage": "L3",
+      "role": "operations",
+      "q": "How do you measure tail latency, errors and GPU use under customer traffic?",
+      "why": "A single request says little about capacity and consistency under load.",
+      "need": "Serving objectives are measured with representative load",
+      "how": "Run a repeatable load profile and compare against agreed thresholds"
+    },
+    {
+      "stage": "L3",
+      "role": "data",
+      "q": "Can you identify and roll back the deployed model and image versions?",
+      "why": "Reproducibility requires the model and serving artifacts to be traceable.",
+      "need": "Deployed artifact versions, approvals and recovery steps are known",
+      "how": "Record model and image identifiers and test recovery to a known deployment"
+    },
+    {
+      "stage": "L4",
+      "role": "application",
+      "q": "Who owns quality or availability regressions after the first rollout?",
+      "why": "A pilot outcome only matters if the service has accountable owners.",
+      "need": "Model service exceptions have an owner and review cadence",
+      "how": "Agree alert ownership and attach evidence from a baseline run"
+    }
+  ]
+}

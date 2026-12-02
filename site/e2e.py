@@ -1686,6 +1686,17 @@ def main(site: str) -> int:
         page.wait_for_selector("#view .wsq")
         check(page.locator("#view select[aria-label='Open another workshop'] option").count() in (0, 1), "deleting a workshop removes it from this browser")
 
+        suse_page = browser.new_page()
+        suse_page.goto(base)
+        suse_page.click("#open-workshop")
+        suse_page.get_by_role("button", name="SUSE portfolio", exact=True).click()
+        suse_page.wait_for_selector("#ws-suse-rancher")
+        check(suse_page.locator("#view details.wsline[id^=ws-suse-]").count() == 8,
+              "the SUSE portfolio opens its eight lines in a normal workshop")
+        check("SUSE Premium Support" in suse_page.inner_text("#view .wsscopenow"),
+              "support services can be scoped alongside the product lines")
+        suse_page.close()
+
         # one customer, every product line: each line on its own profile, the estate on one map
         page.click(".rail [data-place=start]")
         page.click("#demo-estate")

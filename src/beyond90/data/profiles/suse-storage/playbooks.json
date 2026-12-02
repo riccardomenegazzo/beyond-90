@@ -1,0 +1,14 @@
+{
+  "playbooks": {
+    "l1_connect_account": {
+      "title": "Bring the missing storage clusters into scope",
+      "why": "The storage manager cannot count volumes on classes it does not operate.",
+      "steps": [
+        "List PVCs, their StorageClasses and intended storage clusters.",
+        "Verify each cluster against the independent workload inventory.",
+        "Confirm the owner and backup plan for each uncovered cohort."
+      ],
+      "success": "Every in-scope storage cluster has been reconciled against the independent list and has a verified owner and status."
+    }
+  }
+}

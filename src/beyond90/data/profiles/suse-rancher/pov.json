@@ -1,0 +1,18 @@
+{
+  "criteria": [
+    {
+      "text": "An operator can manage an agreed set of clusters with scope-appropriate access",
+      "how": "Verify access, distribution, version and workload visibility for a provisioned and an imported cluster."
+    },
+    {
+      "text": "A Fleet change is verified on intended targets and a reconciliation failure is visible",
+      "how": "Record the Git revision, target labels, rollout status and the failed target's owning team."
+    }
+  ],
+  "readiness": [
+    "Representative provisioned and imported clusters",
+    "Authorized test operator and scoped access",
+    "Git repository and agreed test targets",
+    "Applicable support matrix and lifecycle responsibilities reviewed"
+  ]
+}

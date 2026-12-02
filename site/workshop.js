@@ -693,6 +693,7 @@ export function setScope(w, scope, today) {
 
 /** Conversations a workshop often starts from, each with the lines that usually come up in it. */
 export const PRESETS = [
+  { id: "suse", label: "SUSE portfolio", scope: ["suse-linux", "suse-multi-linux-manager", "suse-rancher", "suse-virtualization", "suse-storage", "suse-edge", "suse-ai", "suse-premium-support"] },
   { id: "resilience", label: "Resilience and ransomware", scope: ["hci", "dr-backup", "object-storage", "file-storage", "microsegmentation"] },
   { id: "migration", label: "Leaving a virtualisation platform", scope: ["platform-migration", "hci", "dr-backup", "dbaas"] },
   { id: "modernise", label: "Modernising applications", scope: ["kubernetes-platform", "dbaas", "hci", "object-storage"] },

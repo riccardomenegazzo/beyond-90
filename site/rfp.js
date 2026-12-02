@@ -150,6 +150,14 @@ export function csvToText(text) {
  * to the line with the most of them; the platform line counts half, since nearly everything touches it.
  */
 export const KEYWORDS = {
+  "suse-linux": ["sles", "suse linux enterprise", "sles for sap"],
+  "suse-multi-linux-manager": ["suse multi-linux manager", "suse manager"],
+  "suse-rancher": ["rancher prime", "rancher manager", "rke2", "k3s", "fleet gitops"],
+  "suse-virtualization": ["suse virtualization", "suse virtualisation", "harvester"],
+  "suse-storage": ["suse storage", "longhorn", "longhorn volumes"],
+  "suse-edge": ["suse edge", "suse linux micro"],
+  "suse-ai": ["suse ai factory"],
+  "suse-premium-support": ["suse premium support", "sovereign premium support", "suse service delivery manager"],
   "dr-backup": ["backup", "disaster recovery", "dr", "rpo", "rto", "replica", "replication", "failover", "immutable", "immutabil", "ransomware", "retention", "ripristino", "restore", "recovery plan", "piano di ripristino", "continuità operativa", "business continuity"],
   "object-storage": ["object storage", "s3", "bucket", "object lock", "worm", "archiviazione a oggetti", "storage a oggetti"],
   "file-storage": ["file server", "nas", "smb", "cifs", "nfs", "file share", "condivisioni", "cartelle condivise", "home director"],
@@ -178,14 +186,20 @@ const reFor = (kw) => {
 
 /** The line a requirement most likely asks about, among `lines` (in order of preference), or "" when none fits. */
 export function suggestLine(text, lines) {
-  let best = "", top = 0;
+  let best = "", top = 0, explicit = false;
   for (const p of lines) {
     const words = KEYWORDS[p];
     if (!words) continue;
     let score = 0;
     for (const kw of words) if (reFor(kw).test(text)) score += kw.includes(" ") ? 2 : 1;
     if (LOW.has(p)) score /= 2;
-    if (score > top) { top = score; best = p; }
+    // The SUSE lines match named products or their components. A match takes precedence over category words.
+    const named = score > 0 && p.startsWith("suse-");
+    if ((named && !explicit) || (named === explicit && score > top)) {
+      best = p;
+      top = score;
+      explicit = named;
+    }
   }
   return best;
 }

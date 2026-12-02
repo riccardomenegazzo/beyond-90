@@ -1,0 +1,74 @@
+{
+  "questions": [
+    {
+      "stage": "value",
+      "role": "executive",
+      "q": "Which production incidents or upcoming changes justify a named support relationship?",
+      "why": "Service requirements follow from impact, escalation friction and the customer's change calendar.",
+      "need": "The customer agrees what support outcomes matter for each environment",
+      "how": "Baseline incident response and list the next critical maintenance windows",
+      "core": true
+    },
+    {
+      "stage": "L1",
+      "role": "operations",
+      "q": "Which environments does the agreement cover and who verifies the mapping?",
+      "why": "Support coverage should be confirmed for actual products and environments.",
+      "need": "Products and environments reconcile against confirmed entitlements",
+      "how": "Compare the service inventory and subscription records with the agreement",
+      "core": true,
+      "ahead": true
+    },
+    {
+      "stage": "L2",
+      "role": "operations",
+      "q": "Who are the named customer and SUSE contacts for escalation and planned changes?",
+      "why": "Escalation depends on current contacts and authority to act.",
+      "need": "Service contacts and escalation ownership are current",
+      "how": "Confirm the contacts and continuity plan during onboarding",
+      "ahead": true
+    },
+    {
+      "stage": "L2",
+      "role": "security",
+      "q": "Which diagnostic outputs can the customer collect and share, under which constraints?",
+      "why": "Logs and support bundles can contain customer information and require a defined route.",
+      "need": "There is an approved evidence path appropriate to the environment",
+      "how": "Confirm collection steps, approvals and the permitted sharing channel",
+      "ahead": true
+    },
+    {
+      "stage": "L3",
+      "role": "operations",
+      "q": "What starts the response clock and how is the escalation route verified?",
+      "why": "Business severity, response and restoration are separate measures.",
+      "need": "Severity and response targets are recorded from the customer's agreement",
+      "how": "Walk through a tabletop incident and record the agreed contact path",
+      "core": true
+    },
+    {
+      "stage": "L3",
+      "role": "operations",
+      "q": "Which upcoming changes may need standby and what does the agreement include?",
+      "why": "Planned coverage and availability depend on the subscription terms.",
+      "need": "Each critical change has a confirmed owner and service decision",
+      "how": "Review the calendar and confirm any needed standby with the service team"
+    },
+    {
+      "stage": "L3",
+      "role": "executive",
+      "q": "How often should service reviews happen and what decisions must they support?",
+      "why": "Review cadence and content should reflect the agreement and the customer's priorities.",
+      "need": "A review schedule tracks case trends, decisions, owners and deadlines",
+      "how": "Agree a review agenda and follow-up with the Service Delivery Manager"
+    },
+    {
+      "stage": "L4",
+      "role": "operations",
+      "q": "Which recurring issues or open escalations still need an owner and verification date?",
+      "why": "Case closure alone does not show that recurring customer impact was addressed.",
+      "need": "Open commitments are tracked through impact verification",
+      "how": "Review case history and carry outstanding actions into the service review"
+    }
+  ]
+}

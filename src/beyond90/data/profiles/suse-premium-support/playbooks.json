@@ -1,0 +1,14 @@
+{
+  "playbooks": {
+    "l1_connect_account": {
+      "title": "Bring the missing supported environments into scope",
+      "why": "Support coverage should be confirmed for actual products and environments.",
+      "steps": [
+        "List environments from the service inventory and confirm contract scope.",
+        "Reconcile entitlements with the account team and identify uncertain coverage.",
+        "Confirm named contacts and the escalation route before marking coverage verified."
+      ],
+      "success": "Every in-scope supported environment has been reconciled against the independent list and has a verified owner and status."
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "playbooks": {
+    "l1_connect_account": {
+      "title": "Bring the missing Linux hosts into scope",
+      "why": "A subscription or management console can miss hosts that were never registered.",
+      "steps": [
+        "Export the in-scope host list from the CMDB or cloud inventory.",
+        "Compare it with registration and update status from the hosts.",
+        "Record a platform owner and a next step for unmatched systems."
+      ],
+      "success": "Every in-scope Linux host has been reconciled against the independent list and has a verified owner and status."
+    }
+  }
+}

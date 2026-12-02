@@ -38,6 +38,10 @@ The discovery questions come as cards, on a phone or a laptop. Write what the cu
 - **On your own computer, without the public site:** download `beyond90-local-<version>.zip` from [Releases](https://github.com/riccardomenegazzo/beyond-90/releases), unzip, run `python3 start.py`. Only Python is needed. [Details](docs/self-hosting.md).
 - **From the command line:** `pip install .` in a clone, then `beyond90 score examples/portfolio/northwind`. For your own customer: `beyond90 init acme`.
 
+## SUSE portfolio
+
+Choose **SUSE portfolio** in a discovery workshop, or create a portfolio from customer data with the SUSE profiles. Each line carries its own inventory, adoption checks and proof-of-value criteria. The account plan links existing use to the next conversation, including service readiness for SUSE Premium Support. See [using the SUSE profiles](docs/profiles.md#suse-portfolio).
+
 ## What it does
 
 Leading a presales team? [docs/leaders.md](docs/leaders.md) shows what the team gets, what a leader sees across it, and a five-minute tour.

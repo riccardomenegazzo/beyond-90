@@ -1,0 +1,32 @@
+{
+  "version": "2026.12",
+  "description": "SUSE Linux Enterprise Server: enterprise Linux lifecycle, supported patching and recovery for business-critical hosts.",
+  "terms": {
+    "estate": "SUSE Linux Enterprise Server",
+    "unit": "Linux host",
+    "units": "Linux hosts",
+    "menu": "Linux hosts"
+  },
+  "types": {
+    "os_release": "Product, release and service pack",
+    "repository": "Registration and update repositories",
+    "service": "Business service and technical owner"
+  },
+  "expected": {
+    "datacenter": [
+      "os_release",
+      "repository",
+      "service"
+    ],
+    "public_cloud": [
+      "os_release",
+      "repository",
+      "service"
+    ],
+    "edge": [
+      "os_release",
+      "repository",
+      "service"
+    ]
+  }
+}

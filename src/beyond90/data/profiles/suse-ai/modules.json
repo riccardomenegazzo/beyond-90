@@ -1,0 +1,80 @@
+{
+  "use_cases": {
+    "operations": "Operate at the agreed standard",
+    "resilience": "Keep critical services recoverable"
+  },
+  "modules": [
+    {
+      "id": "approved_artifacts",
+      "name": "Model and image provenance recorded",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "private_cloud",
+        "sovereign_cloud"
+      ],
+      "requires_any": [
+        "model_endpoint"
+      ],
+      "use_case": "operations",
+      "csf": [
+        "identify"
+      ]
+    },
+    {
+      "id": "serving_slo",
+      "name": "Model service measured against agreed service objectives",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "private_cloud",
+        "sovereign_cloud"
+      ],
+      "requires_any": [
+        "gpu_pool"
+      ],
+      "use_case": "operations",
+      "csf": [
+        "detect"
+      ]
+    },
+    {
+      "id": "access_governance",
+      "name": "Model and data access checked for approved user roles",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "private_cloud",
+        "sovereign_cloud"
+      ],
+      "requires_any": [
+        "data_source"
+      ],
+      "use_case": "operations",
+      "csf": [
+        "protect"
+      ]
+    },
+    {
+      "id": "service_recovery",
+      "name": "Model serving recovery tested on its target platform",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "private_cloud",
+        "sovereign_cloud"
+      ],
+      "requires_any": [
+        "model_endpoint"
+      ],
+      "use_case": "resilience",
+      "csf": [
+        "recover"
+      ]
+    }
+  ]
+}

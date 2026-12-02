@@ -1,0 +1,80 @@
+{
+  "use_cases": {
+    "operations": "Operate at the agreed standard",
+    "resilience": "Keep critical services recoverable"
+  },
+  "modules": [
+    {
+      "id": "volume_policy",
+      "name": "Volume placement policy meets the failure domain design",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "public_cloud",
+        "edge"
+      ],
+      "requires_any": [
+        "storage_node"
+      ],
+      "use_case": "operations",
+      "csf": [
+        "protect"
+      ]
+    },
+    {
+      "id": "backup_coverage",
+      "name": "Volume backups verified against the intended target",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "public_cloud",
+        "edge"
+      ],
+      "requires_any": [
+        "backup_target"
+      ],
+      "use_case": "resilience",
+      "csf": [
+        "protect"
+      ]
+    },
+    {
+      "id": "restore_rehearsal",
+      "name": "Volume and application restore exercised",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "public_cloud",
+        "edge"
+      ],
+      "requires_any": [
+        "volume"
+      ],
+      "use_case": "resilience",
+      "csf": [
+        "recover"
+      ]
+    },
+    {
+      "id": "capacity_watch",
+      "name": "Capacity and replica health reviewed with owners",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "public_cloud",
+        "edge"
+      ],
+      "requires_any": [
+        "storage_node"
+      ],
+      "use_case": "operations",
+      "csf": [
+        "detect"
+      ]
+    }
+  ]
+}

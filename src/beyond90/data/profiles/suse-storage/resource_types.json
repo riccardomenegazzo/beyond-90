@@ -1,0 +1,32 @@
+{
+  "version": "2026.12",
+  "description": "SUSE Storage: Longhorn-based persistent Kubernetes storage with evidence of backup and recovery.",
+  "terms": {
+    "estate": "SUSE Storage",
+    "unit": "storage cluster",
+    "units": "storage clusters",
+    "menu": "Storage clusters"
+  },
+  "types": {
+    "volume": "Persistent volumes and application owners",
+    "storage_node": "Storage nodes, disks and failure domains",
+    "backup_target": "External backup target and retention policy"
+  },
+  "expected": {
+    "datacenter": [
+      "volume",
+      "storage_node",
+      "backup_target"
+    ],
+    "public_cloud": [
+      "volume",
+      "storage_node",
+      "backup_target"
+    ],
+    "edge": [
+      "volume",
+      "storage_node",
+      "backup_target"
+    ]
+  }
+}

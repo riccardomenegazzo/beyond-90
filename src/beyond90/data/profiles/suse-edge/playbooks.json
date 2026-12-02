@@ -1,0 +1,14 @@
+{
+  "playbooks": {
+    "l1_connect_account": {
+      "title": "Bring the missing edge sites into scope",
+      "why": "Sites with intermittent links can be missing from the central console.",
+      "steps": [
+        "Join the site register and centrally managed node inventory.",
+        "List disconnected and never-registered sites separately.",
+        "Verify the person, connectivity and configuration needed to onboard each site."
+      ],
+      "success": "Every in-scope edge site has been reconciled against the independent list and has a verified owner and status."
+    }
+  }
+}

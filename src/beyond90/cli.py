@@ -13,7 +13,7 @@ from . import __version__
 from .attribution import explain, render_attribution
 from .book import build_book_plan, render_book_html, render_book_json, render_book_markdown, render_book_text
 from .candor import candor_items
-from .catalogue import Catalogue, available_profiles
+from .catalogue import BASE_PROFILE, Catalogue, available_profiles
 from .drift import input_drift
 from .exportcsv import actions_csv
 from .forecast import forecast_zero_critical, render_forecast
@@ -56,7 +56,7 @@ name = "{name}"
 tier = ""
 arr = 0
 as_of = {today}
-
+{profile_line}
 [settings]
 ceiling_version = "{ceiling}"
 baseline_ceiling = "{ceiling}"
@@ -146,10 +146,12 @@ def cmd_init(args: argparse.Namespace) -> int:
     if (base / "customer.toml").exists():
         print(f"{base / 'customer.toml'} already exists; refusing to overwrite", file=sys.stderr)
         return 1
+    cat = Catalogue.load(profile=args.profile)
+    profile_line = "" if cat.profile == BASE_PROFILE else f'profile = "{cat.profile}"\n'
     base.mkdir(parents=True, exist_ok=True)
-    cat = Catalogue.load()
     (base / "customer.toml").write_text(
-        CUSTOMER_TOML.format(name=args.name or base.name, today=date.today().isoformat(), ceiling=cat.version), encoding="utf-8"
+        CUSTOMER_TOML.format(name=args.name or base.name, today=date.today().isoformat(), ceiling=cat.version, profile_line=profile_line),
+        encoding="utf-8",
     )
     for name, header in CSV_HEADERS.items():
         path = base / name
@@ -905,6 +907,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp = sub.add_parser("init", help="scaffold an empty customer data directory")
     sp.add_argument("directory")
     sp.add_argument("--name", help="customer name (default: directory name)")
+    sp.add_argument("--profile", choices=available_profiles(), default=BASE_PROFILE, help="product profile (default: cnapp)")
     sp.set_defaults(func=cmd_init)
 
     sp = sub.add_parser("validate", help="check a data directory and report every problem")

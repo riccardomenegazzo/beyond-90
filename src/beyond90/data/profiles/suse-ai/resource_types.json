@@ -1,0 +1,32 @@
+{
+  "version": "2026.12",
+  "description": "SUSE AI Factory: private enterprise AI with deployment, model serving and governance evidence.",
+  "terms": {
+    "estate": "SUSE AI Factory",
+    "unit": "AI environment",
+    "units": "AI environments",
+    "menu": "Ai environments"
+  },
+  "types": {
+    "gpu_pool": "Compute capacity and GPU allocation",
+    "model_endpoint": "Model endpoints and their owners",
+    "data_source": "Approved data sources and residency requirements"
+  },
+  "expected": {
+    "datacenter": [
+      "gpu_pool",
+      "model_endpoint",
+      "data_source"
+    ],
+    "private_cloud": [
+      "gpu_pool",
+      "model_endpoint",
+      "data_source"
+    ],
+    "sovereign_cloud": [
+      "gpu_pool",
+      "model_endpoint",
+      "data_source"
+    ]
+  }
+}

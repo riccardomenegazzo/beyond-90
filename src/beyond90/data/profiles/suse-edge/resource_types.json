@@ -1,0 +1,32 @@
+{
+  "version": "2026.12",
+  "description": "SUSE Edge: operating distributed Kubernetes sites with staged upgrades and local continuity.",
+  "terms": {
+    "estate": "SUSE Edge",
+    "unit": "edge site",
+    "units": "edge sites",
+    "menu": "Edge sites"
+  },
+  "types": {
+    "edge_node": "Edge node, hardware and OS lifecycle",
+    "site_workload": "Workload that must operate at the site",
+    "uplink": "Management link and operating constraints"
+  },
+  "expected": {
+    "branch": [
+      "edge_node",
+      "site_workload",
+      "uplink"
+    ],
+    "factory": [
+      "edge_node",
+      "site_workload",
+      "uplink"
+    ],
+    "remote_site": [
+      "edge_node",
+      "site_workload",
+      "uplink"
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "use_cases": {
+    "operations": "Operate at the agreed standard",
+    "resilience": "Keep critical services recoverable"
+  },
+  "modules": [
+    {
+      "id": "repeatable_onboarding",
+      "name": "Site bootstrapping verified against a repeatable configuration",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "branch",
+        "factory",
+        "remote_site"
+      ],
+      "requires_any": [
+        "edge_node"
+      ],
+      "use_case": "operations",
+      "csf": [
+        "identify"
+      ]
+    },
+    {
+      "id": "staged_updates",
+      "name": "Updates exercised in site rings",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "branch",
+        "factory",
+        "remote_site"
+      ],
+      "requires_any": [
+        "edge_node"
+      ],
+      "use_case": "operations",
+      "csf": [
+        "protect"
+      ]
+    },
+    {
+      "id": "offline_continuity",
+      "name": "Local workload behavior exercised during link loss",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "branch",
+        "factory",
+        "remote_site"
+      ],
+      "requires_any": [
+        "site_workload"
+      ],
+      "use_case": "resilience",
+      "csf": [
+        "recover"
+      ]
+    },
+    {
+      "id": "fleet_reconnect",
+      "name": "Configuration reconciliation on reconnect verified",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "branch",
+        "factory",
+        "remote_site"
+      ],
+      "requires_any": [
+        "uplink"
+      ],
+      "use_case": "operations",
+      "csf": [
+        "detect"
+      ]
+    }
+  ]
+}

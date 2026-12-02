@@ -1,0 +1,18 @@
+{
+  "criteria": [
+    {
+      "text": "Approved content is promoted and installed on a supported test cohort across two Linux distributions",
+      "how": "Record the lifecycle environment and verify package versions against the job report."
+    },
+    {
+      "text": "The patch report distinguishes successfully patched, failed and unreachable clients",
+      "how": "Compare the report with a known test inventory and confirm an owner for each exception."
+    }
+  ],
+  "readiness": [
+    "Independent host list and supported test clients",
+    "Working content sources and credentials",
+    "Approved pilot maintenance window",
+    "Lifecycle environments and evidence capture agreed"
+  ]
+}

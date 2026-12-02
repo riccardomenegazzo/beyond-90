@@ -1,0 +1,14 @@
+{
+  "playbooks": {
+    "l1_connect_account": {
+      "title": "Bring the missing virtualization clusters into scope",
+      "why": "A proposal misses scope when it starts from the target inventory alone.",
+      "steps": [
+        "Reconcile source cluster inventory with the migration scope.",
+        "Confirm the mapping to destination hosts and measured workload capacity.",
+        "Assign workload owners and scope gaps before the first wave."
+      ],
+      "success": "Every in-scope virtualization cluster has been reconciled against the independent list and has a verified owner and status."
+    }
+  }
+}

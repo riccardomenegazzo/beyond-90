@@ -1,0 +1,18 @@
+{
+  "criteria": [
+    {
+      "text": "A representative VM migrates to SUSE Virtualization and meets agreed guest and application checks",
+      "how": "Measure downtime and record boot, network, storage and service validation results."
+    },
+    {
+      "text": "The operator restores a pilot VM and verifies application service within the agreed objective",
+      "how": "Record elapsed recovery time and the application owner's validation."
+    }
+  ],
+  "readiness": [
+    "Approved pilot VM and supported source-to-target path",
+    "Target compute, network and storage ready",
+    "Guest health checks and fallback decision agreed",
+    "Source system inventory and cutover duration baseline"
+  ]
+}

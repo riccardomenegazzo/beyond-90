@@ -1,0 +1,74 @@
+{
+  "questions": [
+    {
+      "stage": "value",
+      "role": "executive",
+      "q": "Which business services on Linux have the least room for downtime during an OS change?",
+      "why": "The service window and recovery objective shape the maintenance plan.",
+      "need": "Critical services have explicit maintenance and recovery objectives",
+      "how": "Start with one critical service and agree the acceptable outage with its owner",
+      "core": true
+    },
+    {
+      "stage": "L1",
+      "role": "operations",
+      "q": "Which inventory lists all in-scope SLES hosts, including standby and cloud instances?",
+      "why": "A subscription or management console can miss hosts that were never registered.",
+      "need": "Host scope is reconciled independently of registration",
+      "how": "Compare CMDB or cloud inventory with registered systems",
+      "core": true,
+      "ahead": true
+    },
+    {
+      "stage": "L2",
+      "role": "operations",
+      "q": "Which releases, service packs and update channels run on each host?",
+      "why": "The update path depends on the installed release and applicable channels.",
+      "need": "Every host has a known release and applicable repositories",
+      "how": "Collect OS release, registration status and enabled repository names",
+      "ahead": true
+    },
+    {
+      "stage": "L2",
+      "role": "application",
+      "q": "Which hosts run SAP HANA or S/4HANA, and what availability does each system require?",
+      "why": "SAP application, database and OS changes may have separate compatibility requirements.",
+      "need": "SAP systems and their owners, support paths and recovery objectives are recorded",
+      "how": "Confirm the relevant SAP and SUSE compatibility guidance with the application owner",
+      "ahead": true
+    },
+    {
+      "stage": "L3",
+      "role": "operations",
+      "q": "How do you prove a patch reaches a representative host before the production window?",
+      "why": "Having a repository configured does not prove a host can receive or apply its updates.",
+      "need": "A pilot host proves the update path ahead of production",
+      "how": "Apply an approved update in a pilot ring and check the service afterward",
+      "core": true
+    },
+    {
+      "stage": "L3",
+      "role": "architect",
+      "q": "Which hosts will outlive their current service pack or support term?",
+      "why": "A migration takes longer when compatibility and maintenance have not been planned.",
+      "need": "Every affected host has an approved upgrade or support plan",
+      "how": "Review the applicable lifecycle and contractual coverage against host versions"
+    },
+    {
+      "stage": "L3",
+      "role": "operations",
+      "q": "When did you last recover a Linux host and validate its application?",
+      "why": "A reboot or snapshot alone does not demonstrate workload recovery.",
+      "need": "The agreed Linux recovery path has a tested result",
+      "how": "Time a restore in a non-production environment and run the application checks"
+    },
+    {
+      "stage": "L4",
+      "role": "operations",
+      "q": "Who owns a host that cannot register or complete its patch window?",
+      "why": "Repeated failures need accountable follow-up before the next maintenance cycle.",
+      "need": "Each registration or patch exception has an owner and date",
+      "how": "Review exceptions with the platform and application teams"
+    }
+  ]
+}

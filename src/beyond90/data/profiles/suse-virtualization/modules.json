@@ -1,0 +1,76 @@
+{
+  "use_cases": {
+    "operations": "Operate at the agreed standard",
+    "resilience": "Keep critical services recoverable"
+  },
+  "modules": [
+    {
+      "id": "vm_inventory",
+      "name": "Guest scope and workload dependencies verified",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "edge"
+      ],
+      "requires_any": [
+        "vm"
+      ],
+      "use_case": "operations",
+      "csf": [
+        "identify"
+      ]
+    },
+    {
+      "id": "migration_rehearsed",
+      "name": "Representative VM migration rehearsed",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "edge"
+      ],
+      "requires_any": [
+        "vm"
+      ],
+      "use_case": "operations",
+      "csf": [
+        "protect"
+      ]
+    },
+    {
+      "id": "network_validated",
+      "name": "Guest connectivity and isolation validated",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "edge"
+      ],
+      "requires_any": [
+        "vm_network"
+      ],
+      "use_case": "operations",
+      "csf": [
+        "protect"
+      ]
+    },
+    {
+      "id": "vm_recovery",
+      "name": "Virtual machine recovery exercised",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "datacenter",
+        "edge"
+      ],
+      "requires_any": [
+        "vm"
+      ],
+      "use_case": "resilience",
+      "csf": [
+        "recover"
+      ]
+    }
+  ]
+}

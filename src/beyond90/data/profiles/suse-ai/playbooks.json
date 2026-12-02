@@ -1,0 +1,14 @@
+{
+  "playbooks": {
+    "l1_connect_account": {
+      "title": "Bring the missing AI environments into scope",
+      "why": "Untracked environments make cost, governance and capacity hard to measure.",
+      "steps": [
+        "Inventory known projects, endpoints and their underlying environments.",
+        "Reconcile application owners and approved data boundaries.",
+        "Assign an owner and documented placement decision to each out-of-scope environment."
+      ],
+      "success": "Every in-scope AI environment has been reconciled against the independent list and has a verified owner and status."
+    }
+  }
+}

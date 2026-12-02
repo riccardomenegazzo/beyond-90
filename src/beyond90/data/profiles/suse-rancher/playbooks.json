@@ -1,0 +1,14 @@
+{
+  "playbooks": {
+    "l1_connect_account": {
+      "title": "Bring the missing Kubernetes clusters into scope",
+      "why": "Rancher inventory alone cannot reveal clusters that were never attached.",
+      "steps": [
+        "Reconcile Rancher-managed clusters against cloud and team inventories.",
+        "Record imported versus provisioned status, distribution and lifecycle owner.",
+        "Verify Rancher visibility and scoped operator access for newly managed clusters."
+      ],
+      "success": "Every in-scope Kubernetes cluster has been reconciled against the independent list and has a verified owner and status."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "version": "2026.12",
+  "description": "SUSE Premium Support: contract-backed service onboarding, escalation readiness and proactive service reviews.",
+  "terms": {
+    "estate": "SUSE Premium Support",
+    "unit": "supported environment",
+    "units": "supported environments",
+    "menu": "Supported environments"
+  },
+  "types": {
+    "entitlement": "Applicable agreement and verified support entitlement",
+    "contact": "Customer and SUSE service contacts",
+    "case_history": "Service requests, changes and agreed follow-ups"
+  },
+  "expected": {
+    "production": [
+      "entitlement",
+      "contact",
+      "case_history"
+    ],
+    "nonproduction": [
+      "entitlement",
+      "contact",
+      "case_history"
+    ],
+    "edge": [
+      "entitlement",
+      "contact",
+      "case_history"
+    ]
+  }
+}

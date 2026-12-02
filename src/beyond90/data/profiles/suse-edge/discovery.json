@@ -1,0 +1,74 @@
+{
+  "questions": [
+    {
+      "stage": "value",
+      "role": "executive",
+      "q": "Which transactions or production tasks must keep working when a site loses its WAN connection?",
+      "why": "Continuity requirements guide the design of workloads and dependencies at the site.",
+      "need": "Site owners agree on what must run locally and for how long",
+      "how": "Select one workflow and map its local and remote dependencies",
+      "core": true
+    },
+    {
+      "stage": "L1",
+      "role": "architect",
+      "q": "What independent list shows every branch, plant or remote site in scope?",
+      "why": "Sites with intermittent links can be missing from the central console.",
+      "need": "Every site has an inventory entry and owner",
+      "how": "Reconcile the site register with the edge fleet list",
+      "core": true,
+      "ahead": true
+    },
+    {
+      "stage": "L2",
+      "role": "operations",
+      "q": "Which hardware, storage and operating systems exist at each site?",
+      "why": "Different hardware and available storage change what can be rolled out safely.",
+      "need": "A representative configuration is recorded for each site cohort",
+      "how": "Group the site inventory by node and workload constraints",
+      "ahead": true
+    },
+    {
+      "stage": "L2",
+      "role": "application",
+      "q": "Which local applications depend on identity, registry or data services over the link?",
+      "why": "A workload can keep running but fail on restart when its remote services disappear.",
+      "need": "Offline dependencies and restart behavior are documented",
+      "how": "Map dependencies and agree expected behavior during planned isolation",
+      "ahead": true
+    },
+    {
+      "stage": "L3",
+      "role": "operations",
+      "q": "How do you onboard new sites with a repeatable, approved configuration?",
+      "why": "Manual onsite work makes image and configuration drift hard to control.",
+      "need": "A representative site can be bootstrapped from the approved configuration",
+      "how": "Exercise provisioning and compare the resulting state with the baseline",
+      "core": true
+    },
+    {
+      "stage": "L3",
+      "role": "operations",
+      "q": "Can you pause a rollout when the pilot ring misses a health check?",
+      "why": "Staged rollouts contain failures across sites with similar hardware.",
+      "need": "Rollout gates and stop criteria are validated per ring",
+      "how": "Record pilot health and stop behavior on a controlled update"
+    },
+    {
+      "stage": "L3",
+      "role": "architect",
+      "q": "When an isolated site reconnects, how do you check that configuration converges?",
+      "why": "Stale configuration and queued data may have different recovery paths.",
+      "need": "The reconnect path restores the expected management state",
+      "how": "Record desired revision and actual state before, during and after a link test"
+    },
+    {
+      "stage": "L4",
+      "role": "operations",
+      "q": "Who responds when a site repeatedly misses its maintenance window?",
+      "why": "Chronic exceptions require a local owner as well as a fleet operator.",
+      "need": "Each site exception has an owner and a follow-up window",
+      "how": "Add repeat failures to the site review with a clear next check"
+    }
+  ]
+}

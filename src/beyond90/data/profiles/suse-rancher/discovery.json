@@ -1,0 +1,74 @@
+{
+  "questions": [
+    {
+      "stage": "value",
+      "role": "executive",
+      "q": "Where does running Kubernetes across data centers, the cloud or the edge create the most operational work?",
+      "why": "The operational burden and ownership model determine whether central management helps.",
+      "need": "The customer has a baseline for lifecycle work and cluster ownership",
+      "how": "Measure one recurring operation across representative clusters",
+      "core": true
+    },
+    {
+      "stage": "L1",
+      "role": "architect",
+      "q": "Which clusters exist outside Rancher, including hosted Kubernetes and clusters owned by other teams?",
+      "why": "Rancher inventory alone cannot reveal clusters that were never attached.",
+      "need": "Known clusters are reconciled and intentional exceptions documented",
+      "how": "Compare cloud and platform inventories with Rancher",
+      "core": true,
+      "ahead": true
+    },
+    {
+      "stage": "L2",
+      "role": "operations",
+      "q": "Which distributions, Kubernetes versions and node operating systems are in use?",
+      "why": "Imported and provisioned clusters have different lifecycle ownership.",
+      "need": "Each cluster has a known distribution, version and lifecycle owner",
+      "how": "Record version tuples and check the applicable support matrix",
+      "ahead": true
+    },
+    {
+      "stage": "L2",
+      "role": "application",
+      "q": "Which clusters carry customer-facing or stateful workloads?",
+      "why": "A management issue and an application outage can affect different teams.",
+      "need": "Workload owners and business criticality are known per cluster",
+      "how": "Use namespace ownership data and the service inventory",
+      "ahead": true
+    },
+    {
+      "stage": "L3",
+      "role": "operations",
+      "q": "How do you validate management access, agent connectivity and permissions on a downstream cluster?",
+      "why": "A cluster can serve workloads even when the central management path is unavailable.",
+      "need": "Both direct access and authorized Rancher management are verified",
+      "how": "Test the two access paths independently in a permitted environment",
+      "core": true
+    },
+    {
+      "stage": "L3",
+      "role": "architect",
+      "q": "Who owns each upgrade step for provisioned RKE2 or K3s and imported clusters?",
+      "why": "Cluster provenance determines what the platform team can change.",
+      "need": "Upgrade ownership, dependencies and an agreed recovery path are recorded",
+      "how": "Select one upgrade path and test it on a representative non-production cluster"
+    },
+    {
+      "stage": "L3",
+      "role": "operations",
+      "q": "How do you promote changes with Fleet and detect clusters that fall behind?",
+      "why": "A Git merge does not prove every target reconciled successfully.",
+      "need": "A change is traceable from Git revision to target cluster status",
+      "how": "Verify one change against a staged target and review failed reconciliations"
+    },
+    {
+      "stage": "L4",
+      "role": "operations",
+      "q": "Who owns a disconnected cluster, and how do you check customer impact?",
+      "why": "A management outage needs triage even when workloads remain reachable.",
+      "need": "Management and workload health are assessed and assigned independently",
+      "how": "Record both signals and the responsible team for each"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "version": "2026.12",
+  "description": "SUSE Rancher Prime: central Kubernetes fleet management and lifecycle across distributions and locations.",
+  "terms": {
+    "estate": "SUSE Rancher Prime",
+    "unit": "Kubernetes cluster",
+    "units": "Kubernetes clusters",
+    "menu": "Kubernetes clusters"
+  },
+  "types": {
+    "control_plane": "Distribution, version and control plane",
+    "workload": "Workload and namespace inventory",
+    "node_pool": "Node pool, operating system and runtime"
+  },
+  "expected": {
+    "datacenter": [
+      "control_plane",
+      "workload",
+      "node_pool"
+    ],
+    "public_cloud": [
+      "control_plane",
+      "workload",
+      "node_pool"
+    ],
+    "edge": [
+      "control_plane",
+      "workload",
+      "node_pool"
+    ]
+  }
+}

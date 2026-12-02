@@ -1,0 +1,80 @@
+{
+  "use_cases": {
+    "operations": "Operate at the agreed standard",
+    "resilience": "Keep critical services recoverable"
+  },
+  "modules": [
+    {
+      "id": "escalation_route",
+      "name": "Named escalation route tested for the environment",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "production",
+        "nonproduction",
+        "edge"
+      ],
+      "requires_any": [
+        "contact"
+      ],
+      "use_case": "resilience",
+      "csf": [
+        "respond"
+      ]
+    },
+    {
+      "id": "diagnostic_readiness",
+      "name": "Diagnostic collection and sharing approval rehearsed",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "production",
+        "nonproduction",
+        "edge"
+      ],
+      "requires_any": [
+        "case_history"
+      ],
+      "use_case": "resilience",
+      "csf": [
+        "respond"
+      ]
+    },
+    {
+      "id": "review_cadence",
+      "name": "Service review cadence agreed and reviews tracked",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "production",
+        "nonproduction",
+        "edge"
+      ],
+      "requires_any": [
+        "case_history"
+      ],
+      "use_case": "operations",
+      "csf": [
+        "identify"
+      ]
+    },
+    {
+      "id": "planned_change",
+      "name": "Contract coverage checked for planned critical changes",
+      "category": "cloud",
+      "since": "2026.12",
+      "providers": [
+        "production",
+        "nonproduction",
+        "edge"
+      ],
+      "requires_any": [
+        "entitlement"
+      ],
+      "use_case": "operations",
+      "csf": [
+        "protect"
+      ]
+    }
+  ]
+}

@@ -148,3 +148,47 @@ def test_the_workshop_starting_points_name_shipped_profiles() -> None:
     for scope in re.findall(r"scope: \[([^\]]*)\]", block):
         assert set(re.findall(r'"([a-z0-9-]+)"', scope)) <= known, scope
     assert names
+
+
+def test_suse_lines_are_available_from_init_through_the_browser_estate(tmp_path: Path) -> None:
+    from beyond90.catalogue import Catalogue
+
+    for profile, provider, connected in (
+        ("suse-rancher", "datacenter", "true"),
+        ("suse-linux", "datacenter", "true"),
+        ("suse-premium-support", "production", "false"),
+    ):
+        line = tmp_path / profile
+        assert main(["init", str(line), "--name", "SUSE Customer", "--profile", profile]) == 0
+        cat = Catalogue.for_directory(line)
+        assert cat.profile == profile
+        (line / "accounts.csv").write_text(f"id,provider,sources,connected\nasset,{provider},org,{connected}\n")
+        if connected == "true":
+            inventory = "".join(f"asset,{resource},1,true\n" for resource in cat.expected_types(provider))
+            activations = "".join(f"asset,{module.id},true\n" for module in cat.modules)
+            (line / "inventory.csv").write_text("account_id,resource_type,count,inventoried\n" + inventory)
+            (line / "activations.csv").write_text("account_id,module_id,active\n" + activations)
+        assert main(["validate", str(line)]) == 0
+
+    groups = {p.name: {f.name: f.read_text() for f in p.iterdir()} for p in tmp_path.iterdir()}
+    result = json.loads(web.analyze_estate_json(json.dumps(groups)))
+    assert result["ok"] and not result["errors"] and result["family"] == "SUSE"
+    lines = {line["profile"]: line for line in result["lines"]}
+    assert lines["suse-rancher"]["yield"] >= estate.STRONG
+    assert lines["suse-premium-support"]["yield"] < estate.WEAK
+    assert not result["risks"], "a support commercial opportunity is not modeled as a product dependency"
+    assert not any(link["to"] == "suse-premium-support" for link in result["links"])
+    growth = {line["profile"]: line for line in result["whitespace"]}
+    assert {reason["from"] for reason in growth["suse-storage"]["reasons"]} == {"suse-rancher"}
+    assert growth["suse-storage"]["opener"] and growth["suse-storage"]["proof"]
+    assert "SUSE Multi-Linux Manager" in result["plan_markdown"]
+
+
+def test_suse_discovery_exposes_real_lines_and_opportunity_links() -> None:
+    catalog = estate.workshop_catalog()
+    profiles = set(catalog["families"]["SUSE"])
+    assert profiles == set(estate.FAMILIES["SUSE"])
+    assert profiles == {key for key in catalog["lines"] if key.startswith("suse-")}
+    assert all(catalog["lines"][key]["proof"] and catalog["lines"][key]["readiness"] for key in profiles)
+    assert all(catalog["answers"][key][0]["evidence"] for key in profiles)
+    assert ("suse-rancher", "suse-storage") in {(source, target) for source, target, _ in catalog["links"]}

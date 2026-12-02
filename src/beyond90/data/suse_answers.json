@@ -1,0 +1,149 @@
+{
+  "suse-linux": [
+    {
+      "id": "sles_lifecycle",
+      "topic": "SLES lifecycle and update coverage",
+      "match": [
+        "sles",
+        "suse linux enterprise",
+        "service pack",
+        "sap"
+      ],
+      "answer": "For [product and service pack], updates are obtained through [approved channels]. The upgrade and recovery plan covers [workloads and dates], with SAP compatibility verified where applicable.",
+      "evidence": [
+        "Installed release and repository inventory",
+        "Applicable SUSE lifecycle and SAP compatibility evidence"
+      ],
+      "check": "Confirm the OS edition, service pack, architecture and support coverage for each workload."
+    }
+  ],
+  "suse-multi-linux-manager": [
+    {
+      "id": "linux_patch_rings",
+      "topic": "Multi-distribution lifecycle management",
+      "match": [
+        "suse multi-linux manager",
+        "suse manager",
+        "patch",
+        "lifecycle"
+      ],
+      "answer": "SUSE Multi-Linux Manager will manage [supported distribution and version pairs]. Approved content is promoted through [lifecycle environments] and verified against [patch acceptance criteria].",
+      "evidence": [
+        "Managed client support matrix",
+        "Pilot content promotion and patch outcome report"
+      ],
+      "check": "Verify supported clients and agree how unreachable or failed systems are reported."
+    }
+  ],
+  "suse-rancher": [
+    {
+      "id": "rancher_fleet",
+      "topic": "Rancher fleet management and upgrade ownership",
+      "match": [
+        "rancher",
+        "rke2",
+        "k3s",
+        "fleet",
+        "kubernetes"
+      ],
+      "answer": "Rancher Prime will manage [cluster inventory]. For each provisioned or imported cluster, [owner] is responsible for the supported upgrade path. Fleet reconciliation is verified against [target clusters].",
+      "evidence": [
+        "Rancher and downstream versions compatibility evidence",
+        "An upgrade ownership matrix and Fleet reconciliation report"
+      ],
+      "check": "Check the Rancher version, Kubernetes distribution and lifecycle ownership of each cluster."
+    }
+  ],
+  "suse-virtualization": [
+    {
+      "id": "harvester_vm_move",
+      "topic": "SUSE Virtualization migration",
+      "match": [
+        "harvester",
+        "suse virtualization",
+        "suse virtualisation",
+        "migration",
+        "migrazione"
+      ],
+      "answer": "The plan uses [supported source-to-target path] for [pilot VMs]. Migration is accepted when cutover, guest networking, application health and recovery satisfy [agreed thresholds].",
+      "evidence": [
+        "Source-to-target support evidence",
+        "Pilot migration record with checks and downtime"
+      ],
+      "check": "Validate guest dependencies, storage and network mapping against both platform versions."
+    }
+  ],
+  "suse-storage": [
+    {
+      "id": "longhorn_restore",
+      "topic": "Persistent volume recovery with SUSE Storage",
+      "match": [
+        "suse storage",
+        "longhorn",
+        "restore",
+        "ripristino"
+      ],
+      "answer": "For [storage clusters and volumes], define replica placement and backups to [target]. Recoverability is assessed using an application-level test against [RPO and RTO].",
+      "evidence": [
+        "Volume and backup target inventory",
+        "Measured restore outcome with application integrity checks"
+      ],
+      "check": "Confirm compatible Kubernetes and storage versions and verify how backup target access and retention are enforced."
+    }
+  ],
+  "suse-edge": [
+    {
+      "id": "suse_edge_rollout",
+      "topic": "SUSE Edge site continuity and upgrades",
+      "match": [
+        "suse edge",
+        "suse linux micro",
+        "site",
+        "offline"
+      ],
+      "answer": "For [site cohorts], SUSE Edge components are deployed using [approved configuration]. An isolation exercise and a staged upgrade verify [local workload and rollout criteria].",
+      "evidence": [
+        "Reference configuration and supported components",
+        "Pilot site health and isolation exercise outcome"
+      ],
+      "check": "Check hardware cohorts, cloud or WAN dependencies, and reconnect behavior for a representative site."
+    }
+  ],
+  "suse-ai": [
+    {
+      "id": "suse_ai_placement",
+      "topic": "SUSE AI Factory deployment and governance",
+      "match": [
+        "suse ai factory",
+        "gpu",
+        "model",
+        "residency"
+      ],
+      "answer": "The pilot deploys [approved model and images] on [verified infrastructure] with [data boundaries and authorized roles]. Tests record serving latency, access decisions and artifact versions.",
+      "evidence": [
+        "Data flow and approved artifact inventory",
+        "Serving benchmark and role-based access test results"
+      ],
+      "check": "Verify hardware and runtime compatibility and review data and telemetry flows with the customer."
+    }
+  ],
+  "suse-premium-support": [
+    {
+      "id": "premium_support_scope",
+      "topic": "Premium Support entitlements and escalation",
+      "match": [
+        "suse premium support",
+        "sovereign premium support",
+        "escalation",
+        "sla",
+        "service review"
+      ],
+      "answer": "The offer covers [contracted products and environments]. Named contacts, severity definitions, response targets, Service Review cadence and planned standby are as agreed in [the service agreement].",
+      "evidence": [
+        "Service agreement with purchased coverage",
+        "Escalation contacts and draft Service Review schedule"
+      ],
+      "check": "Verify the customer's entitlement, region and after-hours coverage before quoting response targets."
+    }
+  ]
+}
